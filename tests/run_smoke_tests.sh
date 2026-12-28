@@ -33,12 +33,12 @@ fail() {
 }
 
 version="$("$BIN" --version)"
-echo "$version" | grep -q 'Version' || fail "aha --version: $version"
+grep -q 'Version' <<<"$version" || fail "aha --version: $version"
 pass "$version"
 
 html="$(printf '\033[1;31mred\033[0m <plain>\n' | "$BIN" --no-header)"
-echo "$html" | grep -q 'red' || fail "colored text missing: $html"
-echo "$html" | grep -q '&lt;plain&gt;' || fail "HTML escapes missing: $html"
+grep -q 'red' <<<"$html" || fail "colored text missing: $html"
+grep -q '&lt;plain&gt;' <<<"$html" || fail "HTML escapes missing: $html"
 pass "converts ANSI colors and escapes HTML"
 
 if [ "$(uname -s)" = Linux ] && ! LC_ALL=C grep -a -q 'ld-musl' "$BIN"; then
